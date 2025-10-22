@@ -1,8 +1,11 @@
 from django.urls import path
-from .views import accounts_view
+from apps.posts.views import PostView,FollowerView,CommentsView,PostUpdateDeleteView,CommentUpdateDeleteView
 
 app_name = 'posts'
-
 urlpatterns = [
-    path('accounts/', accounts_view, name='list')
+    path('posts/', PostView.as_view()),
+    path('posts/<int:pk>/', PostUpdateDeleteView.as_view()),
+    path('followers/', FollowerView.as_view()),
+    path('comments/', CommentsView.as_view()),
+    path('comments/<int:pk>/', CommentUpdateDeleteView.as_view()),
 ]
